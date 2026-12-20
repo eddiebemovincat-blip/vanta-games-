@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANTA Games</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #090910;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 25px 8%;
+  background: #12121e;
+  border-bottom: 1px solid #762cff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 27px; font-weight: bold; color: #a66aff; }
+.hero {
+  text-align: center;
+  padding: 65px 20px 35px;
+}
+.hero h1 { font-size: 42px; margin-bottom: 10px; }
+.hero span { color: #a66aff; }
+.hero p { color: #aaa; }
+.search {
+  width: min(90%, 500px);
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #6530bd;
+  background: #171725;
+  color: white;
+  font-size: 16px;
+  margin-top: 20px;
+}
+.categories {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 15px;
+}
+.categories button {
+  background: #1b1929;
+  color: white;
+  border: 1px solid #6530bd;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.categories button:hover,
+.categories button.active { background: #7029d9; }
+.games {
+  padding: 25px 8%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 20px;
+}
+.card {
+  background: #151521;
+  border: 1px solid #29243b;
+  padding: 22px;
+  border-radius: 15px;
+  transition: .2s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #a66aff;
+}
+.emoji { font-size: 45px; }
+.card h3 { margin-bottom: 5px; }
+.card p { color: #aaa; font-size: 14px; }
+.card a {
+  display: inline-block;
+  margin-top: 10px;
+  background: #7029d9;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #777;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VANTA GAMES</div>
+  <div>GAME HUB</div>
+</header>
+
+<section class="hero">
+  <h1>WELCOME TO <span>VANTA</span></h1>
+  <p>Your place to discover fun browser games.</p>
+  <input class="search" id="search"
+    placeholder="Search for a game...">
+</section>
+
+<div class="categories">
+  <button class="active" data-category="all">All</button>
+  <button data-category="puzzle">Puzzle</button>
+  <button data-category="sports">Sports</button>
+  <button data-category="creative">Creative</button>
+</div>
+
+<section class="games" id="games">
+
+  <div class="card" data-category="puzzle">
+    <div class="emoji">🧩</div>
+    <h3>2048</h3>
+    <p>A fun number puzzle game.</p>
+    <a href="https://play2048.co/" target="_blank">Play Game</a>
+  </div>
+
+  <div class="card" data-category="sports">
+    <div class="emoji">🏀</div>
+    <h3>Basketball</h3>
+    <p>Discover basketball games.</p>
+    <a href="https://www.coolmathgames.com/" target="_blank">Explore Games</a>
+  </div>
+
+  <div class="card" data-category="creative">
+    <div class="emoji">🎨</div>
+    <h3>Scratch</h3>
+    <p>Play and create games.</p>
+    <a href="https://scratch.mit.edu/" target="_blank">Play Games</a>
+  </div>
+
+  <div class="card" data-category="puzzle">
+    <div class="emoji">🧠</div>
+    <h3>Brain Games</h3>
+    <p>Try puzzles and challenges.</p>
+    <a href="https://www.coolmathgames.com/" target="_blank">Explore</a>
+  </div>
+
+</section>
+
+<footer>
+  VANTA GAMES © 2026 | Built for fun
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".card");
+const buttons = document.querySelectorAll(".categories button");
+
+let category = "all";
+
+function filterGames() {
+  const query = search.value.toLowerCase();
+
+  cards.forEach(card => {
+    const matchesText = card.innerText.toLowerCase().includes(query);
+    const matchesCategory =
+      category === "all" || card.dataset.category === category;
+
+    card.style.display =
+      matchesText && matchesCategory ? "block" : "none";
+  });
+}
+
+search.addEventListener("input", filterGames);
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    buttons.forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    category = button.dataset.category;
+    filterGames();
+  });
+});
+</script>
+
+</body>
+</html>
